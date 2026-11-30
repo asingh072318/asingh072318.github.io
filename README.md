@@ -10,6 +10,7 @@ One static page, built from two content files. No framework, no dependencies.
 | Which post is featured, a post's one-line summary, a post from another site | `content/posts.json` |
 | Look | `src/style.css` |
 | The camera-roll example | `src/demo.js` |
+| Photo, share card, icons | `assets/` (served from the site root; `photo` in site.json names the file) |
 
 New posts on blog.aermes.ai appear on their own: the deploy workflow runs daily and reads the RSS feed. If the feed is down, the build uses `content/posts.cache.json`.
 

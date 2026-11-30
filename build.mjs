@@ -1,6 +1,6 @@
 // Builds dist/index.html from content/*.json and the blog RSS feeds. No dependencies: `node build.mjs`.
 // If a feed cannot be fetched, the last good copy in content/posts.cache.json is used, so a build never loses posts.
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
 
 const read = async (p) => JSON.parse(await readFile(new URL(p, import.meta.url), 'utf8'));
 const site = await read('./content/site.json');
@@ -60,7 +60,7 @@ const body = `
   </header>
 
   <section class="intro" id="top">
-    <div class="who">${site.photo ? `<img src="${escHtml(site.photo)}" alt="${esc(site.name)}">` : ''}<h1>${esc(site.name)}</h1></div>
+    <div class="who">${site.photo ? `<img src="${escHtml(site.photo)}" alt="${esc(site.name)}" width="72" height="72">` : ''}<h1>${esc(site.name)}</h1></div>
     <p class="lede">${esc(site.lede)}</p>
     ${site.currently ? `<p class="now"><b>Currently:</b> ${esc(site.currently.text)} <span class="meta">(${esc(site.currently.updated)})</span></p>` : ''}
   </section>
@@ -130,8 +130,16 @@ const head = `<title>${esc(site.name)}</title>
 <meta property="og:description" content="${esc(site.description)}">
 <meta property="og:url" content="${esc(site.url)}">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2318241F'/%3E%3Cpath d='M16 6c-4.4 0-8 3.4-8 7.7 0 5.6 8 12.3 8 12.3s8-6.7 8-12.3C24 9.4 20.4 6 16 6z' fill='%2393ADF7'/%3E%3Ccircle cx='16' cy='13.5' r='3' fill='%2318241F'/%3E%3C/svg%3E">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#18241F">
+<meta property="og:image" content="${esc(site.url)}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.name)}, with his name and a one-line description">
 <link rel="canonical" href="${safeUrl(site.url)}">
 ${site.feeds.map((f) => `<link rel="alternate" type="application/rss+xml" title="Writing" href="${safeUrl(f)}">`).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -142,6 +150,8 @@ ${css}</style>`;
 const jsonLd = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: site.url, jobTitle: 'Software Engineer', sameAs: site.contact.links.map((l) => l.href) }).replace(/</g, '\\u003c')}</script>`;
 
 await mkdir(new URL('./dist/', import.meta.url), { recursive: true });
+// Images, icons and the manifest are served from the site root.
+await cp(new URL('./assets/', import.meta.url), new URL('./dist/', import.meta.url), { recursive: true });
 await writeFile(new URL('./dist/index.html', import.meta.url),
   `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n${head}\n${jsonLd}\n</head>\n<body>${body}\n<script>\n${demo}</script>\n</body>\n</html>\n`);
 // Fragment for previewing as a Claude artifact (the host adds doctype, head and body).
