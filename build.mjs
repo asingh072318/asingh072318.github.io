@@ -45,6 +45,18 @@ async function fetchFeeds() {
   return posts;
 }
 
+
+function chartSvg(c) {
+  const rowH = 34, labelW = 150, barW = 330, top = 8;
+  const h = top + c.bars.length * rowH;
+  const rows = c.bars.map((b, i) => {
+    const y = top + i * rowH, w = Math.round((b.value / c.max) * barW);
+    return `<text x="0" y="${y + 17}" class="cl">${esc(b.label)}</text><rect x="${labelW}" y="${y + 4}" width="${w}" height="20" rx="3" class="${b.muted ? 'cb muted' : 'cb'}"></rect><text x="${labelW + w + 8}" y="${y + 19}" class="cv">${esc(b.value)}</text>`;
+  }).join('');
+  return `<figure class="chart"><figcaption class="meta">${esc(c.title)}</figcaption><svg viewBox="0 0 ${labelW + barW + 40} ${h}" role="img" aria-label="${esc(c.title)}: ${c.bars.map((b) => `${esc(b.label)} ${esc(b.value)}`).join(', ')}">${rows}</svg>${c.note ? `<p class="meta">${esc(c.note)}</p>` : ''}</figure>`;
+}
+const figure = (m, cap) => `<figure class="fig${m.light ? ' light' : ''}"><img src="${escHtml(m.src)}" alt="${esc(m.alt)}" width="${m.width}" height="${m.height}" loading="lazy" decoding="async">${cap ? `<figcaption class="meta">${esc(cap)}</figcaption>` : ''}</figure>`;
+
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const posts = [...(await fetchFeeds()), ...postCfg.extra]
   .map((p) => ({ ...p, title: postCfg.titles?.[p.url] ?? p.title, summary: postCfg.summaries[p.url] ?? p.summary }))
@@ -69,7 +81,7 @@ const body = `
   <section aria-labelledby="stories-h">
     <h2 id="stories-h">Three stories</h2>
     <div class="stories">
-      ${site.stories.map((s) => `<article class="story"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p>${s.link ? `<a href="${safeUrl(s.link)}">Read more</a>` : ''}</article>`).join('\n      ')}
+      ${site.stories.map((s) => `<article class="story"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p>${s.chart ? chartSvg(s.chart) : ''}${s.media ? figure(s.media, s.media.caption) : ''}${s.link ? `<a href="${safeUrl(s.link)}">Read more</a>` : ''}</article>`).join('\n      ')}
     </div>
   </section>
 
@@ -97,6 +109,7 @@ const body = `
         <h3>${j.href ? `<a class="org" href="${safeUrl(j.href)}">${esc(j.org)}</a>` : esc(j.org)} <span class="meta">${esc(j.when)}</span></h3>
         <p class="role">${esc(j.role)}</p>
         <p>${esc(j.summary)}${j.link ? ` <a href="${safeUrl(j.link.href)}">${esc(j.link.text)}</a>.` : ''}</p>
+        ${j.media?.length ? `<div class="shots">${j.media.map((m) => `<img src="${escHtml(m.src)}" alt="${esc(m.alt)}" width="${m.width}" height="${m.height}" loading="lazy" decoding="async">`).join('')}</div>${j.mediaCaption ? `<p class="meta">${esc(j.mediaCaption)}</p>` : ''}` : ''}
         <ul>${j.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
         ${j.links?.length ? `<p class="links small">${j.links.map((l) => `<a href="${safeUrl(l.href)}">${esc(l.text)}</a>`).join('')}</p>` : ''}
       </div>`).join('\n      ')}

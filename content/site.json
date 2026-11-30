@@ -17,12 +17,40 @@
     {
       "title": "The sign-in bug that halved our throughput",
       "body": "At Zuora, a load test showed Experience Builder falling from 66 to 27 requests per second at 70 users, with Postgres stuck at 99% CPU. The cause was a storm of session refreshes under JWT auth. I limited how often a refresh bumps the session version and added the index it was missing. Throughput recovered to about 58 requests per second, CPU fell to about 45%, and P95 latency dropped to about a third.",
-      "link": null
+      "link": null,
+      "chart": {
+        "title": "Experience Builder at 70 users, requests per second",
+        "max": 70,
+        "bars": [
+          {
+            "label": "Before the bug",
+            "value": 66
+          },
+          {
+            "label": "With the bug",
+            "value": 27,
+            "muted": true
+          },
+          {
+            "label": "After the fix",
+            "value": 58
+          }
+        ],
+        "note": "Postgres CPU: 99% with the bug, about 45% after the fix."
+      }
     },
     {
       "title": "Letting agents write the code, and catching them",
       "body": "aermes is two people, so coding agents write most of our code. I built the system that runs the agents and checks their work. In ten days it merged the changes for 380 tickets. Every ticket went past a separate checker model first, and the checker sent 98 back. Fifty of those were real bugs, and in 44 of them the ticket's own tests were passing. All 50 were fixed before merge.",
-      "link": "https://blog.aermes.ai/blog/agent-harness-part-1-the-first-version/"
+      "link": "https://blog.aermes.ai/blog/agent-harness-part-1-the-first-version/",
+      "media": {
+        "src": "media/harness.svg",
+        "width": 680,
+        "height": 548,
+        "light": true,
+        "alt": "Two pipelines side by side. The first version: ticket, worker agent, checker agent whose word is final, and a merge done by an agent. Ten days later: the worker's model is picked per ticket, a script runs the commands first, the checker must give evidence and can be overruled by a script, and a script does the merge.",
+        "caption": "The harness on day one, and ten days later. From part 1 of the series."
+      }
     }
   ],
   "work": [
@@ -60,7 +88,28 @@
           "text": "Engineering on Instagram @aermeslabs",
           "href": "https://www.instagram.com/aermeslabs/"
         }
-      ]
+      ],
+      "media": [
+        {
+          "src": "media/camera-roll.webp",
+          "width": 440,
+          "height": 956,
+          "alt": "aermes screen: your camera roll is already a trip. It finds the trips in your photos and builds the story in one tap."
+        },
+        {
+          "src": "media/profile.webp",
+          "width": 440,
+          "height": 956,
+          "alt": "aermes screen: a profile with every trip, hike and moment on one map."
+        },
+        {
+          "src": "media/live-hike.webp",
+          "width": 440,
+          "height": 956,
+          "alt": "aermes screen: recording a live hike with distance, pace and the trail ahead, even with no signal."
+        }
+      ],
+      "mediaCaption": "From the App Store listing."
     },
     {
       "org": "Zuora",

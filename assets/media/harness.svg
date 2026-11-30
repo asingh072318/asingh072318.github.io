@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 548" font-family="DM Sans, Helvetica, Arial, sans-serif">
+  <style>
+    .box { fill: #fdfdfc; stroke: #1b1919; stroke-width: 1.5; }
+    .new { fill: rgba(27,25,25,0.09); stroke: #1b1919; stroke-width: 1.5; }
+    .dash { fill: rgba(27,25,25,0.09); stroke: #1b1919; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .stage { font-size: 17px; font-weight: 700; fill: #1b1919; }
+    .sub { font-size: 13px; fill: rgba(27,25,25,0.65); }
+    .note { font-size: 14px; fill: rgba(27,25,25,0.65); }
+    .arrow { stroke: #1b1919; stroke-width: 1.5; fill: none; }
+    .count { font-size: 15px; font-weight: 700; fill: #1b1919; }
+    .label { font-size: 14px; font-weight: 700; fill: #1b1919; }
+    .group { font-size: 13px; font-weight: 700; fill: rgba(27,25,25,0.6); letter-spacing: 0.02em; }
+    .val { font-size: 13px; font-weight: 700; fill: #1b1919; }
+    .zero { font-size: 13px; fill: rgba(27,25,25,0.45); }
+    .tick { font-size: 12px; fill: rgba(27,25,25,0.65); }
+    .axis { stroke: rgba(27,25,25,0.25); stroke-width: 1; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1b1919"/>
+    </marker>
+  </defs>
+  <text x="40" y="24" class="group">FIRST VERSION, 30 SEPTEMBER</text>
+  <text x="330" y="24" class="group">TEN DAYS LATER</text>
+  <rect class="box" x="40" y="40" width="240" height="52" rx="10"/>
+  <text x="56" y="63" class="stage">Ticket</text>
+  <text x="56" y="82" class="sub">files, criteria, a command each</text>
+  <rect class="box" x="40" y="118" width="240" height="52" rx="10"/>
+  <text x="56" y="141" class="stage">Worker</text>
+  <text x="56" y="160" class="sub">an agent in its own worktree</text>
+  <rect class="box" x="40" y="274" width="240" height="52" rx="10"/>
+  <text x="56" y="297" class="stage">Checker</text>
+  <text x="56" y="316" class="sub">second agent; its word is final</text>
+  <rect class="box" x="40" y="352" width="240" height="52" rx="10"/>
+  <text x="56" y="375" class="stage">Merge</text>
+  <text x="56" y="394" class="sub">an agent merges and records it</text>
+  <line class="arrow" x1="160" y1="92" x2="160" y2="116" marker-end="url(#ah)"/>
+  <line class="arrow" x1="160" y1="170" x2="160" y2="272" marker-end="url(#ah)"/>
+  <line class="arrow" x1="160" y1="326" x2="160" y2="350" marker-end="url(#ah)"/>
+  <rect class="box" x="330" y="40" width="260" height="52" rx="10"/>
+  <text x="346" y="63" class="stage">Ticket</text>
+  <text x="346" y="82" class="sub">files, criteria, a command each</text>
+  <line class="arrow" x1="460" y1="92" x2="460" y2="116" marker-end="url(#ah)"/>
+  <rect class="box" x="330" y="118" width="260" height="52" rx="10"/>
+  <text x="346" y="141" class="stage">Worker</text>
+  <text x="346" y="160" class="sub">an agent; model picked per ticket</text>
+  <line class="arrow" x1="460" y1="170" x2="460" y2="194" marker-end="url(#ah)"/>
+  <rect class="new" x="330" y="196" width="260" height="52" rx="10"/>
+  <text x="346" y="219" class="stage">Precheck</text>
+  <text x="346" y="238" class="sub">a script runs the commands first</text>
+  <text x="602" y="227" class="count">Part 2</text>
+  <line class="arrow" x1="460" y1="248" x2="460" y2="272" marker-end="url(#ah)"/>
+  <rect class="new" x="330" y="274" width="260" height="52" rx="10"/>
+  <text x="346" y="297" class="stage">Checker</text>
+  <text x="346" y="316" class="sub">evidence required; script overrules</text>
+  <text x="602" y="305" class="count">Part 3</text>
+  <line class="arrow" x1="460" y1="326" x2="460" y2="350" marker-end="url(#ah)"/>
+  <rect class="new" x="330" y="352" width="260" height="52" rx="10"/>
+  <text x="346" y="375" class="stage">Merge</text>
+  <text x="346" y="394" class="sub">a script merges and records it</text>
+  <text x="602" y="383" class="count">Part 2</text>
+  <rect class="dash" x="330" y="434" width="260" height="52" rx="10"/>
+  <text x="346" y="457" class="stage">Routing and the runner</text>
+  <text x="346" y="476" class="sub">which model, and what if it is busy</text>
+  <text x="602" y="465" class="count">Part 4</text>
+  <rect class="new" x="40" y="446" width="18" height="18" rx="4"/>
+  <text x="68" y="460" class="note">added or changed during the run</text>
+  <line class="axis" x1="40" y1="508" x2="640" y2="508"/>
+  <text x="40" y="534" class="count">Part 5: what the checker rejected across all 380 tickets, and what it cost.</text>
+</svg>
