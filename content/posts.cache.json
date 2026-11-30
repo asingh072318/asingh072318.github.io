@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Building a harness for coding agents, part 1: the first version",
+    "url": "https://blog.aermes.ai/blog/agent-harness-part-1-the-first-version/",
+    "date": "2026-11-15T00:00:00.000Z",
+    "summary": "We sized one feature of the Aermes app at 130 to 190 engineer-days and built it with coding agents instead: 380 tickets merged in ten days. This is the first of five posts on the harness that ran them. It covers how we worked before, why that stopped being enough, and the version we piloted on five tickets for $8.51."
+  },
+  {
+    "title": "Building a harness for coding agents, part 2: steps a model should not do",
+    "url": "https://blog.aermes.ai/blog/agent-harness-part-2-steps-a-model-should-not-do/",
+    "date": "2026-11-25T00:00:00.000Z",
+    "summary": "In our pilot, an agent merged a pull request and recorded a commit hash that did not exist. This post covers the steps we moved from agents into scripts: the merge, the test run before review, and the comparison with the branch. It also covers the day one of those scripts excused a broken app 36 times."
+  },
+  {
+    "title": "Finding trips in a camera roll with on-device CLIP",
+    "url": "https://blog.aermes.ai/blog/on-device-clip-camera-roll-trips/",
+    "date": "2026-07-20T00:00:00.000Z",
+    "summary": "How Aermes segments trips from a photo library entirely on-device: an int8 CLIP ViT-B/32 over ONNX, zero-shot junk detection with no text encoder, and the 994 MB we almost left resident."
+  },
+  {
+    "title": "What iOS 26 background tasks actually do",
+    "url": "https://blog.aermes.ai/blog/what-ios-26-background-tasks-actually-do/",
+    "date": "2026-09-24T00:00:00.000Z",
+    "summary": "BGContinuedProcessingTask lets user-started work keep running after the user leaves, with a system progress banner. We measured on real iPhones what gets it suspended, expired or shown as \"Failed\", and packaged the rules as @aermes/expo-continued-task."
+  }
+]

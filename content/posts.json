@@ -1,0 +1,11 @@
+{
+  "_help": "Posts come from the RSS feeds in site.json. Use this file to add a one-line summary, pick the featured post, or add a post that lives elsewhere. Keys are post URLs.",
+  "featured": "https://blog.aermes.ai/blog/on-device-clip-camera-roll-trips/",
+  "summaries": {
+    "https://blog.aermes.ai/blog/on-device-clip-camera-roll-trips/": "How a phone sorts thousands of photos into trips without a server, every threshold included.",
+    "https://blog.aermes.ai/blog/what-ios-26-background-tasks-actually-do/": "What iOS actually lets an app do in the background, tested on real devices.",
+    "https://blog.aermes.ai/blog/agent-harness-part-1-the-first-version/": "The first version of the harness, and everything that broke in the pilot.",
+    "https://blog.aermes.ai/blog/agent-harness-part-2-steps-a-model-should-not-do/": "The steps we took away from the model and gave to scripts: merging, prechecks and repo-wide checks."
+  },
+  "extra": []
+}
