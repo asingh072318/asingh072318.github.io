@@ -62,6 +62,7 @@ const body = `
   <section class="intro" id="top">
     <div class="who">${site.photo ? `<img src="${escHtml(site.photo)}" alt="${esc(site.name)}" width="72" height="72">` : ''}<h1>${esc(site.name)}</h1></div>
     <p class="lede">${esc(site.lede)}</p>
+    ${site.introLinks?.length ? `<p class="links">${site.introLinks.map((l) => `<a href="${safeUrl(l.href)}">${esc(l.text)}</a>`).join('')}</p>` : ''}
     ${site.currently ? `<p class="now"><b>Currently:</b> ${esc(site.currently.text)} <span class="meta">(${esc(site.currently.updated)})</span></p>` : ''}
   </section>
 
@@ -93,10 +94,11 @@ const body = `
     <h2 id="work-h">Work</h2>
     <div class="jobs">
       ${site.work.map((j) => `<div class="job">
-        <h3>${esc(j.org)} <span class="meta">${esc(j.when)}</span></h3>
+        <h3>${j.href ? `<a class="org" href="${safeUrl(j.href)}">${esc(j.org)}</a>` : esc(j.org)} <span class="meta">${esc(j.when)}</span></h3>
         <p class="role">${esc(j.role)}</p>
         <p>${esc(j.summary)}${j.link ? ` <a href="${safeUrl(j.link.href)}">${esc(j.link.text)}</a>.` : ''}</p>
         <ul>${j.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+        ${j.links?.length ? `<p class="links small">${j.links.map((l) => `<a href="${safeUrl(l.href)}">${esc(l.text)}</a>`).join('')}</p>` : ''}
       </div>`).join('\n      ')}
       <p class="meta">${esc(site.education)}</p>
     </div>

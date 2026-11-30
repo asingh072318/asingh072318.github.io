@@ -100,7 +100,10 @@ h2 { font-size: 1.25rem; font-weight: 700; }
 .build b { font-weight: 700; }
 .contact .emails { display: flex; flex-direction: column; gap: .3rem; }
 .contact .addr { font-weight: 600; }
-.links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+.links.small { font-size: .9rem; }
+.job h3 a.org { color: var(--ink); text-decoration: none; }
+.job h3 a.org:hover { color: var(--pin); text-decoration: underline; }
 footer { font-size: .82rem; color: var(--muted); }
 
 @media (max-width: 560px) {

@@ -31,16 +31,35 @@
       "role": "Co-founder. Product and engineering.",
       "when": "2024 to now",
       "summary": "A travel app for the whole trip. Point it at your camera roll and it sorts your photos into trips. Plan the next one with friends, or fork a trip someone actually took and make it yours. Find hikes and ski days, take trails offline, and share any trip as a link or a reel.",
-      "link": {
-        "href": "https://apps.apple.com/us/app/aermes/id6560106225",
-        "text": "aermes on the App Store"
-      },
       "points": [
         "I design the system and every feature. Coding agents write most of the code inside a harness I built, and I review every diff.",
         "Photos are understood on the phone. CLIP runs through ONNX Runtime, so nothing is uploaded to work out what is in a picture, and there is no GPU bill.",
         "Uploads keep going after iOS suspends or closes the app. That took Swift modules, background wakes and a background URLSession.",
         "Models work behind the scenes: pulling places out of a TikTok or YouTube link, naming trips. Every call is costed, falls back to another model when one fails, and sits under a hard spending cap.",
         "One TypeScript codebase runs the iOS app and the website, on a FastAPI, MongoDB and Redis backend."
+      ],
+      "href": "https://aermes.ai",
+      "links": [
+        {
+          "text": "aermes.ai",
+          "href": "https://aermes.ai"
+        },
+        {
+          "text": "App Store",
+          "href": "https://apps.apple.com/us/app/aermes/id6560106225"
+        },
+        {
+          "text": "Engineering blog",
+          "href": "https://blog.aermes.ai"
+        },
+        {
+          "text": "Instagram @aermes.ai",
+          "href": "https://www.instagram.com/aermes.ai/"
+        },
+        {
+          "text": "Engineering on Instagram @aermeslabs",
+          "href": "https://www.instagram.com/aermeslabs/"
+        }
       ]
     },
     {
@@ -54,7 +73,8 @@
         "I was release owner for the AI agent our team built into it, with about 50 tools on MCP and Bedrock. I built its file attachments, which shrink photos in the browser before upload (16 MB down to 651 KB).",
         "667 merged pull requests across 16 repos since 2024.",
         "As an intern, I moved 12 services off their own ECS clusters onto shared ones."
-      ]
+      ],
+      "href": "https://www.zuora.com"
     },
     {
       "org": "Societe Generale",
@@ -66,7 +86,8 @@
         "Wrote 250+ CIS benchmark rules for Red Hat in Puppet, which brought 40,000+ servers in three regions up to SWIFT compliance.",
         "Designed automated patch prechecks on Puppet, Python, RabbitMQ, MongoDB and PostgreSQL. Our record became 12,000 servers patched in a day.",
         "Helped start the bank's Puppet team and was named Young Graduate of the Year."
-      ]
+      ],
+      "href": "https://www.societegenerale.com"
     }
   ],
   "education": "MS Computer Science, NC State University, 4.0 GPA, 2022. BE Computer Science, Birla Institute of Technology, Ranchi, 2018.",
@@ -117,5 +138,19 @@
   },
   "feeds": [
     "https://blog.aermes.ai/rss.xml"
+  ],
+  "introLinks": [
+    {
+      "text": "aermes.ai",
+      "href": "https://aermes.ai"
+    },
+    {
+      "text": "aermes on the App Store",
+      "href": "https://apps.apple.com/us/app/aermes/id6560106225"
+    },
+    {
+      "text": "Engineering blog",
+      "href": "https://blog.aermes.ai"
+    }
   ]
 }
