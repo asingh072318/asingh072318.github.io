@@ -69,7 +69,7 @@ h2 { font-size: 1.25rem; font-weight: 700; }
 .groups { display: flex; flex-direction: column; gap: 1.1rem; }
 .group { display: flex; flex-direction: column; gap: .5rem; }
 .gh b { font-size: .98rem; margin-right: .5rem; }
-.gh span { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.gh span { color: var(--muted); font-size: .85rem; }
 .group.too-few .ph { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); }
 .itin { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .5rem; }
 .day { background: var(--ground); border-radius: 6px; padding: .45rem; display: flex; flex-direction: column; gap: .35rem; }
